@@ -1,7 +1,7 @@
 # [One line: what I built]
 
 **Live link:** 
-**Full AI chat history:** `transcript.md` in this repo (also attached to the email)
+**Full AI chat history:** attached to the submission email
 
 ## 1. The problem I chose
 [2-3 sentences. Evidence from the input: N of M ...]
