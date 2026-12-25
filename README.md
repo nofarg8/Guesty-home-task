@@ -28,6 +28,3 @@
 
 ## Limits
 [Tested on N examples only. ...]
-
-## Setup note
-Before the hour I prepared an empty starter, signed in to my tools, and wrote my own working notes (prompt templates and a design brief). Everything else was built during the hour.
