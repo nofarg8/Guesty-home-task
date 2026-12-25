@@ -24,7 +24,7 @@ export default function App() {
 
   return (
     <main>
-      <h1>Starter</h1>
+      <h1>Product Builder Assignment</h1>
       {error && <p className="error">{error}</p>}
       <p>{rows.length} rows loaded</p>
       {rows.length > 0 && (
