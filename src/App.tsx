@@ -8,7 +8,7 @@ export default function App() {
   const [llm, setLlm] = useState('');
 
   useEffect(() => {
-    loadData('/data/sample.csv').then(setRows).catch((e) => setError(String(e)));
+    loadData('/data/incidents.csv').then(setRows).catch((e) => setError(String(e)));
   }, []);
 
   async function testLlm() {

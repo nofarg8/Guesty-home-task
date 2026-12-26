@@ -1,0 +1,16 @@
+id,landlord,apartments,tenant_message,what_happened,cost_ils,hours
+1,L1,2,"The boiler isn't heating. No hot water since yesterday.","The landlord called her plumber, who didn't answer for a day. The tenant brought his own technician. The landlord paid the bill without checking the price.",1200,1.5
+2,L1,2,"There's a leak.","6 messages over 2 days to find out where (under the kitchen sink). The plumber replaced a pipe. Fixed after 3 days.",350,2.5
+3,L2,1,"The AC makes noise and doesn't cool.","The landlord sent his technician, who came without the right part and came back a week later. Fixed after 9 days. The tenant was angry.",650,3
+4,L3,3,"The bathroom light bulb burned out. Can you send someone?","The landlord sent a handyman. By the contract, light bulbs are the tenant's job.",180,0.5
+5,L3,3,"Water is coming through the ceiling from the neighbor upstairs!! (sent at 23:10)","The landlord saw the message at 07:30, then called a plumber and the building committee. The damage grew overnight: ceiling repair and paint.",2400,5
+6,L3,3,"The washing machine tap is dripping.","The landlord asked for a photo and got it a day later. The plumber fixed it in one visit.",250,1
+7,L4,1,"The front door lock is stuck. I can't lock the door.","The landlord was at work and didn't answer for 5 hours. The tenant called a locksmith. The landlord thought the price was high, and paid.",950,1
+8,L4,1,"The shower drain is blocked again.","The landlord sent a plumber, who found a hair blockage. Third time this year in this apartment.",300,1
+9,L5,2,"The oven doesn't work.","4 messages to find out what happens (it turns on but doesn't heat). The technician came, needed the model number, and came back with the part. Fixed after 8 days.",700,3
+10,L5,2,"The boiler is leaking a little.","The landlord sent a plumber, who patched it. The same boiler was patched twice before this year.",400,1
+11,L2,1,"I lost my key.","The landlord paid a locksmith to replace the cylinder. By the contract, lost keys are the tenant's job.",450,1
+12,L1,2,"The intercom doesn't work.","The landlord called the building committee. It was a problem in the whole building, and the committee fixed it.",0,1.5
+13,L5,2,"No electricity in half the apartment. (on a Saturday)","The landlord was abroad and couldn't be reached. The tenant brought an electrician at a weekend price. The landlord paid.",1800,1
+14,L3,3,"There is mold on the bedroom wall.","5 messages and 2 photos over a week to understand how big it is. The landlord sent a painter. The mold came back after a month. Nobody checked where the water comes from.",800,3
+15,L4,1,"The toilet keeps running.","No reply from the landlord for a day. The tenant brought his own plumber. The landlord paid.",600,0.5
