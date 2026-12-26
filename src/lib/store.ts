@@ -1,6 +1,6 @@
 // Landlord data and the incident log. Stored in this browser (localStorage) - no accounts, no server database.
 import Papa from 'papaparse';
-import { TRADES, tradeById, type TradeId } from './trades';
+import { TRADES, tradeById, type TradeId } from './trades.ts';
 
 export type Provider = { name: string; phone: string; trade: string; examples: string };
 

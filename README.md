@@ -23,6 +23,7 @@ Evidence from the log: 5 of 15 incidents (#1, 5, 7, 13, 15) had a slow or unreac
 - Test cases: `node scripts/test-match.ts` runs the keyword rules on the 15 tenant messages from the log: 13 of 15 assigned by rule, all 13 correct, 2 sent to the model (#5 water from neighbor, #6 washing machine tap; each matches two trades).
 - One thing that went wrong and how I caught it: the first version of the rules sent #5 (water through the ceiling) to the building committee only; the test showed it, and "water" was added as a plumber keyword so the case now goes to the model.
 - Edge case handled: "lock" does not match inside "blocked" (whole-word match); no provider for a trade, or a second provider is needed and there is none = red row for the landlord.
+- Rules + model against the live site: `node scripts/test-model.ts https://guesty-home-task.vercel.app`, 12 new messages (clear, vague, nonsense, Hebrew, an instruction hidden in the text): 12 of 12 passed after one prompt fix. First run was 10 of 12: the model asked a question instead of choosing for a bedroom door and a heating unit, and it answered an English message in Hebrew.
 - Browser walk-through on the built site (oven report, not fixed, professional did not answer): passed, red row appeared in the landlord log.
 
 ## 5. What I left out, on purpose
@@ -36,4 +37,4 @@ Evidence from the log: 5 of 15 incidents (#1, 5, 7, 13, 15) had a slow or unreac
 - Learn from real users: do tenants use the chat at night and on weekends, and do the landlord's providers answer WhatsApp from an unknown tenant.
 
 ## Limits
-Tested on the 15 log messages (keyword rules) and one browser walk-through only. The provider list starts with demo names and phone numbers. Trade keywords are a first list, not yet based on research.
+Tested on the 15 log messages (keyword rules), 12 extra messages (rules + model) and one browser walk-through only. The provider list starts with demo names and phone numbers. Trade keywords are a first list, not yet based on research.
