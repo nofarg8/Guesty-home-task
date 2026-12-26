@@ -5,3 +5,20 @@ th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
 th { background: #f0f0f0; }
 button { padding: 8px 14px; border: 1px solid #333; border-radius: 6px; background: #fff; cursor: pointer; }
 .error { color: #b00020; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+h1 { font-size: 22px; margin: 0; } h2 { font-size: 17px; margin-top: 28px; }
+.tab.on, .primary { background: #1f3864; color: #fff; border-color: #1f3864; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.hint { color: #666; font-size: 13px; }
+.btn { padding: 8px 14px; border: 1px solid #333; border-radius: 6px; background: #fff; cursor: pointer; text-decoration: none; color: inherit; font-size: 13px; }
+.btn.primary { color: #fff; }
+input, select { padding: 7px 8px; border: 1px solid #bbb; border-radius: 6px; font: inherit; box-sizing: border-box; max-width: 100%; }
+td input { width: 100%; } .wide { flex: 1; min-width: 180px; }
+tr.red td { background: #fde0e0; }
+button:disabled { opacity: .5; cursor: default; }
+.chat { margin-top: 16px; }
+.msgs { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 80%; padding: 9px 12px; border-radius: 12px; white-space: pre-wrap; line-height: 1.4; }
+.msg.agent { background: #eef2f8; align-self: flex-start; }
+.msg.tenant { background: #dcf8c6; align-self: flex-end; }
+.msg img { display: block; max-width: 180px; border-radius: 8px; margin-top: 6px; }
