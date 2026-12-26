@@ -57,6 +57,7 @@ The system as designed, and what is really in the prototype:
 
 ## 6. What I'd do next
 - The wider test above, then contract upload with the clause quoted to the tenant, real alerts to the landlord, the log in the landlord's Drive, and shared storage so tenant and landlord use different phones.
+- A better visual design for the interface. With more time I would also have chosen a more fitting design style.
 - Learn from real users: do tenants use the chat at night and on weekends, and do the landlord's providers answer WhatsApp from an unknown tenant.
 
 ## Limits
