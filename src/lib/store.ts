@@ -17,13 +17,13 @@ export type LogRow = {
   reason: string;
 };
 
-const P_KEY = 'providers.v1';
+const P_KEY = 'providers.v2';
 const L_KEY = 'log.v1';
 
 // Demo rows so the tenant chat works before the landlord fills anything in.
 export const DEMO_PROVIDERS: Provider[] = TRADES.map((t, i) => ({
   name: `Demo ${t.label}`,
-  phone: `050-000000${i + 1}`,
+  phone: `050-00000${String(i + 1).padStart(2, '0')}`,
   trade: t.id,
   examples: t.examples,
 }));

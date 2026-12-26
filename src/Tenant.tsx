@@ -5,7 +5,7 @@ import { loadProviders, providersFor, upsertLog, waNumber, type LogRow, type Pro
 
 type Msg = { from: 'agent' | 'tenant'; text: string; photo?: string; provider?: Provider; wa?: string };
 // The conversation is a fixed state machine in code. The model only helps pick the trade.
-type Step = 'describe' | 'clarify' | 'details' | 'followup' | 'whyNot' | 'done';
+type Step = 'describe' | 'clarify' | 'details' | 'photo' | 'followup' | 'whyNot' | 'done';
 
 const HELLO = 'Hi! What is the problem in the apartment? Describe it in your own words. You can also attach a photo.';
 const REASONS = ["The professional didn't answer", 'Not available in the next days', "Came but couldn't fix it", 'Other'];
@@ -38,6 +38,7 @@ export default function Tenant() {
     const r = row.current!;
     const text = `Hello ${p.name}, I am a tenant and need a ${label}.\nProblem: ${r.tenant_message}\nDetails: ${r.details || '-'}\n${r.photo === 'yes' ? 'I will send a photo here.' : ''}\nWhen can you come?`;
     save({ provider: `${p.name} ${p.phone}`, status: 'open', reason: '' });
+    if (trade === 'gas') say({ from: 'agent', text: 'Safety first: if you smell gas, close the gas valve, open the windows, do not touch light switches, leave the apartment and call the emergency line of your gas company.' });
     say({
       from: 'agent', provider: p, wa: `https://wa.me/${waNumber(p.phone)}?text=${encodeURIComponent(text)}`,
       text: `This is a job for: ${label}. The landlord's ${label} is ${p.name}, ${p.phone}. Send them the message below${r.photo === 'yes' ? ' and add your photo in the WhatsApp chat' : ''}. Then tell me how it went.`,
@@ -72,8 +73,18 @@ export default function Tenant() {
       if (first) { say({ from: 'agent', text: d.question }); return setStep('clarify'); }
       return escalate('the problem was not clear after a second explanation');
     }
+    // The photo is requested twice (in the details question, then once more). After that the flow goes on without it.
     if (step === 'details') {
       save({ details: text, photo: hadPhoto ? 'yes' : row.current!.photo });
+      if (row.current!.photo === 'no') {
+        say({ from: 'agent', text: 'Thanks. Please attach a photo of the problem with the 📷 button, so the professional brings the right parts. If you really cannot, write "no photo".' });
+        return setStep('photo');
+      }
+      return offer(row.current!.trade as TradeId);
+    }
+    if (step === 'photo') {
+      if (hadPhoto) save({ photo: 'yes' });
+      else say({ from: 'agent', text: 'OK, continuing without a photo.' });
       return offer(row.current!.trade as TradeId);
     }
   }
@@ -99,7 +110,7 @@ export default function Tenant() {
     reader.readAsDataURL(f);
   }
 
-  const typing = step === 'describe' || step === 'clarify' || step === 'details';
+  const typing = step === 'describe' || step === 'clarify' || step === 'details' || step === 'photo';
   return (
     <section className="chat">
       <div className="msgs">
